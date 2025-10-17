@@ -1,0 +1,153 @@
+
+# {{.ProjectName}}
+
+Spring Boot application scaffold.
+
+## Overview
+
+This is a Spring Boot REST API application with the following features:
+- RESTful endpoints
+- Health check endpoint
+- Actuator for monitoring
+- Lombok for reduced boilerplate
+
+## Project Structure
+
+```
+{{.ProjectName}}/
+├── src/
+│   ├── main/
+│   │   ├── java/com/example/{{.ProjectNameLower}}/
+│   │   │   ├── Application.java           # Main application class
+│   │   │   └── controller/
+│   │   │       └── HelloController.java   # REST controller
+│   │   └── resources/
+│   │       └── application.properties     # Configuration
+│   └── test/
+│       └── java/com/example/{{.ProjectNameLower}}/
+│           └── ApplicationTests.java      # Test class
+├── pom.xml                                # Maven dependencies
+└── README.md                              # This file
+```
+
+## Prerequisites
+
+- Java 17 or higher
+- Maven 3.6 or higher
+
+## Getting Started
+
+### Build the Project
+
+```bash
+mvn clean install
+```
+
+### Run the Application
+
+```bash
+mvn spring-boot:run
+```
+
+The application will start on `http://localhost:8080`
+
+### Run Tests
+
+```bash
+mvn test
+```
+
+## API Endpoints
+
+### Hello Endpoint
+
+**GET** `/api/hello?name=YourName`
+
+Returns a greeting message.
+
+Example:
+```bash
+curl http://localhost:8080/api/hello?name=John
+```
+
+Response:
+```json
+{
+  "message": "Hello, John!",
+  "application": "{{.ProjectName}}"
+}
+```
+
+### Health Check
+
+**GET** `/api/health`
+
+Returns the application health status.
+
+Example:
+```bash
+curl http://localhost:8080/api/health
+```
+
+Response:
+```json
+{
+  "status": "UP"
+}
+```
+
+### Actuator Endpoints
+
+- Health: `http://localhost:8080/actuator/health`
+- Info: `http://localhost:8080/actuator/info`
+
+## Configuration
+
+Edit `src/main/resources/application.properties` to configure:
+- Server port
+- Logging levels
+- Database connections (when added)
+- Other Spring Boot properties
+
+## Building for Production
+
+Create an executable JAR:
+
+```bash
+mvn clean package
+```
+
+Run the JAR:
+
+```bash
+java -jar target/{{.ProjectName}}-0.0.1-SNAPSHOT.jar
+```
+
+## Docker Support (Optional)
+
+Create a `Dockerfile`:
+
+```dockerfile
+FROM openjdk:17-jdk-slim
+COPY target/{{.ProjectName}}-0.0.1-SNAPSHOT.jar app.jar
+ENTRYPOINT ["java", "-jar", "/app.jar"]
+```
+
+Build and run:
+
+```bash
+docker build -t {{.ProjectName}} .
+docker run -p 8080:8080 {{.ProjectName}}
+```
+
+## Next Steps
+
+- Add database integration (JPA, PostgreSQL, etc.)
+- Implement authentication and authorization
+- Add more REST endpoints
+- Configure CI/CD pipeline
+- Add API documentation (Swagger/OpenAPI)
+
+## License
+
+MIT License

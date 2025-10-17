@@ -1,0 +1,14 @@
+
+# Application Name
+spring.application.name={{.ProjectName}}
+
+# Server Port
+server.port=8080
+
+# Logging
+logging.level.root=INFO
+logging.level.com.example.{{.ProjectNameLower}}=DEBUG
+
+# Actuator
+management.endpoints.web.exposure.include=health,info
+management.endpoint.health.show-details=when-authorized
